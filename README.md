@@ -124,6 +124,8 @@ integration paths; other third-party launchers may need an adapter. In the
 widget's Plasma settings, choosing Power User Menu for left-click makes **both
 mouse buttons** open OPM. It does not swap left and right actions.
 
+<a id="put-it-where-you-prefer"></a>
+
 ### Flexible panel placement
 
 | Left side | Center | Right side |
@@ -262,6 +264,8 @@ Keyboard editing is available too: **Alt+Up/Down** reorders, **Alt+Left** moves
 out, and **Alt+Right** offers destination submenus. **Menu / Shift+F10** opens
 movement commands. The in-menu editor rearranges existing entries; use Configure
 to add or change their commands. [Original unlocked view](docs/images/2.1/editing-unlocked.png).
+
+<a id="configure-your-menu"></a>
 
 ## Configure the menu
 
@@ -404,6 +408,8 @@ Native 2.1 uses a **C++/Qt backend**, a **Qt Quick/Kirigami Configure editor**, 
 menu**. D-Bus connects the widget to the backend. The native installer activates
 user-local desktop integration transactionally. Python remains development/test
 and historical compatibility tooling, not a requirement of native OPM itself.
+
+<a id="standalone-when-you-want-it"></a>
 
 ### Standalone menu
 

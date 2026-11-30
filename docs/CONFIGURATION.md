@@ -36,4 +36,4 @@ existing layouts and custom commands.
 
 For exact allowed values, new-install defaults, built-in tools and source
 references, use the [verified native feature inventory](FEATURES.md). The
-[README tour](../README.md#configure-your-menu) shows the real current editor.
+[README tour](../README.md#configure-the-menu) shows the real current editor.
