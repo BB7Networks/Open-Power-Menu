@@ -248,6 +248,9 @@ void Standalone::populate(QMenu *menu, const QJsonArray &entries) {
             action->setEnabled(entry["enabled"].toBool());
             action->setToolTip(action->isEnabled() ? QString() : entry["unavailable_reason"].toString("Application not installed or unavailable on this desktop"));
             selections.insert(action, entry["key"].toString());
+            connect(action, &QAction::triggered, this, [this] {
+                if (isVisible()) close();
+            });
         }
     }
     for (auto *action : remaining) {
