@@ -197,21 +197,27 @@ missing shared libraries; Qt reports missing platform plugins before main can
 create a menu. Install matching distro Qt runtime packages rather than copying
 an ELF to an incompatible system.
 
-Default invocation opens the menu independently of Plasma or a backend service.
-`--anchor cursor|bottom-left|bottom-right`, `--theme native|aero`,
-`--diagnose-launch`, `--list`, `--check`, `--default-config` and `--version` are
-supported; `--config FILE` selects a disposable profile. `--list` and `--check`
-print native normalized menu JSON rather than the legacy textual tree. These
-read-only diagnostics (and help/version) need no display. Service/widget/editor
-operations remain on their dedicated existing native executables; the installed native dispatcher launches the standalone for its normal menu operation.
+By default the standalone command opens a new menu independently of Plasma or
+the backend service. Use `--config FILE` to select a profile, `--anchor cursor|bottom-left|bottom-right`
+to request placement and `--theme native|aero|aero-light` to choose a theme.
+
+From the repository root, run
+`build/standalone/native/open-power-menu-standalone --diagnose-launch` to open
+the live menu and print `OPM_LAUNCH` events to standard output. The installed
+equivalent is `open-power-menu --diagnose-launch`. Use a harmless selection
+and see [standalone troubleshooting](../docs/TROUBLESHOOTING.md#standalone-menu)
+for help reading the trace.
+
+The read-only options `--list` and `--check` print normalized menu JSON.
+Both work without a display, as do `--default-config`, `--help` and `--version`.
 
 The configuration is read without writes for each process opening. Commands
 resolve against the validated opening snapshot, never action data or supplied
 argv. If availability changes the normalized tree before selection, execution
 is refused; reopen to refresh it. Detached applications survive the menu process.
-Built-in power actions follow the configured three-mode KDE policy; explicit custom commands retain their behavior. Pointer dismissal
-uses the existing preference and configurable saved configurable delay across all submenus;
-keyboard navigation suspends it until mouse movement resumes.
+Built-in power actions follow the configured three-mode KDE policy. Explicit
+custom commands retain their behavior. All submenus share the saved pointer
+dismissal delay. Keyboard navigation suspends it until mouse movement resumes.
 
 Wayland uses a frameless root toplevel and a single activation request. The
 compositor may refuse activation or global placement, particularly without a

@@ -39,6 +39,31 @@ The Manjaro runner supplies `/dev/udmabuf` for KWin 6.8's software OpenGL virtua
 compositor. The offline container receives no hardware GPU or privileged mode;
 tests require active compositing before accepting the private Wayland seat.
 
+## Standalone menu dismissal
+
+After the build above, run the native suite on a private KWin Wayland seat.
+This requires `kwin_wayland` and the Qt Wayland platform plugin.
+
+```sh
+dbus-run-session -- env OPM_WAYLAND_COMPOSITOR=kwin \
+  sh native/tests/standalone-wayland.sh build/test/native/native-standalone-tests
+```
+
+For manual checks in a disposable session, use a harmless command such as
+`/bin/true`. Try a top-level access key, Down then Enter, and a mouse click
+in separate runs. Each selection should close
+the menu and launch exactly once without another keypress. Test a submenu
+separately, then verify that Escape at the root without a selection launches
+nothing. The [standalone trace](TROUBLESHOOTING.md#standalone-menu) shows the
+event order.
+
+Append `-o -,junitxml` to the test command to see individual test durations.
+If `mouseSelection` takes about five seconds, check whether the timer in
+[`openWithTimeout()`](../native/tests/standalone_test.cpp) closed the menu.
+That can release a pending command and mask
+[#16](https://github.com/BB7Networks/Open-Power-Menu/issues/16). Treat a timeout
+as a failed dismissal check even if the command eventually runs.
+
 ## Private power and keyboard tests
 
 With dependencies from `native/tests/editor.Dockerfile` in a disposable lab:

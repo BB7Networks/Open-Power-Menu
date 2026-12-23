@@ -112,8 +112,8 @@ and [all defaults](docs/FEATURES.md#preferences-and-defaults) are available for 
 
 OPM retains the existing launcher and favorites. With the default mouse
 behavior, **left-click opens the application launcher** and **right-click opens
-the Power User Menu**. Meta+X opens or closes the Power User Menu when the shortcut
-is available.
+the Power User Menu**. The Plasma widget opens or closes the Power User Menu
+with Meta+X when the shortcut is available.
 
 | Left-click: application launcher | Right-click: system tools |
 | --- | --- |
@@ -149,7 +149,7 @@ button stays visible by default; hiding it is optional and reversible.
 
 ## Everything within reach
 
-Open with **Meta+X**, then use the mouse or keyboard. In a default layout,
+Open the widget with **Meta+X**, then use the mouse or keyboard. In a default layout,
 **E** opens File Manager, **T** opens Task Manager / System Monitor, and **R**
 opens Search / Run. Search / Run hands off to KRunner or another supported
 installed runner; it is not a search box inside OPM.
@@ -425,6 +425,10 @@ Read-only commands include `open-power-menu --list` and `open-power-menu --check
 The standalone also accepts `--config`, `--anchor`, `--theme` and
 `--default-config`; see [native usage and source builds](native/README.md).
 
+A KDE shortcut that runs the standalone command starts a new process on
+each press in 2.1.0. For a single shortcut that opens and closes the menu,
+use the [Plasma widget's shortcut](#everything-within-reach).
+
 ### Compatibility
 
 | Binary target | Qualified runtime snapshot | Boundary |
@@ -471,6 +475,8 @@ and [native CMake development](native/README.md).
 | Widget does not appear | Verify successful installation and search Add Widgets for **Open Power Menu Start Button**. Keep the original launcher. Cached QML may need a voluntary sign-out/sign-in. |
 | Backend unavailable / Configure will not open | Run `open-power-menu --check`, then consult [session and runtime diagnostics](docs/TROUBLESHOOTING.md). Rerun the complete matching installer if components are missing; the menu's refresh button retries the backend. |
 | Meta+X reaches an obsolete widget | Inspect Plasma Keyboard Shortcuts, clear an obsolete binding and assign the current applet. OPM does not overwrite an existing assignment. |
+| The standalone menu waits for Escape to launch an app on Wayland | Run `open-power-menu --diagnose-launch` in a terminal. Choose a harmless application and check the [standalone trace](docs/TROUBLESHOOTING.md#standalone-menu). |
+| Repeated Meta+X presses open several menus | Check whether the shortcut runs a command. The [Plasma widget shortcut](#everything-within-reach) toggles a single menu. |
 | A command is missing | Check that its tool/service is installed and available. Enable **Show unavailable commands in the menu** to inspect disabled entries. |
 | Confirmation seems ignored | Check whether the entry is a native built-in or an explicit custom command. Read [Power behavior](docs/POWER.md); do not repeat a real power operation as a test. |
 | Another editor changed the configuration | Keep the draft, reload, or review the explicit overwrite/recovery choice. Avoid replacing the JSON manually. |
@@ -505,9 +511,9 @@ with its original filenames and pixels.
 ## Contributing and license
 
 [Report an issue](https://github.com/BB7Networks/Open-Power-Menu/issues) with the
-source/version, distribution, Plasma/Qt versions, X11/Wayland session, launcher,
-settings and reproduction steps. Review logs for personal paths and custom
-commands before sharing them.
+source/version, distribution, Plasma/Qt versions, X11/Wayland session and
+reproduction steps. Follow the [widget or standalone logging instructions](docs/CONTRIBUTING.md#reporting-a-bug)
+and remove personal paths and private commands before sharing logs.
 
 Start with [contributing](docs/CONTRIBUTING.md), [tests](docs/TESTING.md) and the
 [current documentation index](docs/README.md). The [publishing guide](docs/PUBLISHING.md)
